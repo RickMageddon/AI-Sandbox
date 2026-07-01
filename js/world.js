@@ -54,7 +54,9 @@ class World {
     this.recomputeColumn(x);
   }
 
-  isExposedToSky(x, y) { return y < this.topSolid[x]; }
+  // The surface tile itself (y === topSolid[x]) faces the open sky directly,
+  // so it counts as exposed too - only tiles strictly below it are shielded.
+  isExposedToSky(x, y) { return y <= this.topSolid[x]; }
 
   getLight(x, y, ambient) {
     let base = this.isExposedToSky(x, y) ? ambient : 0.1;
@@ -143,8 +145,11 @@ class World {
     placeOres(BLOCK.GOLD_ORE, 28, Math.floor(w / 12), 4);
     placeOres(BLOCK.DIAMOND_ORE, 50, Math.floor(w / 18), 3);
 
-    // Trees on grass.
+    // Trees on grass. Keep the player's spawn column clear so a trunk can't
+    // spawn the player already colliding with a solid block.
+    const spawnX = Math.floor(w / 2);
     for (let x = 4; x < w - 4; x++) {
+      if (Math.abs(x - spawnX) <= 3) continue;
       if (rng() < 0.12) {
         const sH = smooth[x];
         if (this.tiles[this.idx(x, sH)] !== BLOCK.GRASS) continue;

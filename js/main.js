@@ -256,7 +256,7 @@ function update(dt) {
   saveTimer -= dt;
   if (saveTimer <= 0) { saveTimer = 12; saveGame(); }
 
-  updateHud(brightness, isNight);
+  updateHud(brightness, isNight, dt);
 }
 
 // ------------------------------------------------------------- Render -----
@@ -401,13 +401,21 @@ function render(brightness) {
   }
 }
 
-function updateHud(brightness, isNight) {
+let craftRenderTimer = 0;
+function updateHud(brightness, isNight, dt) {
   document.getElementById('health-fill').style.width = `${(player.health / player.maxHealth) * 100}%`;
   document.getElementById('health-text').textContent = `${Math.max(0, Math.round(player.health))} / ${player.maxHealth}`;
   document.getElementById('daynight-label').textContent = isNight ? 'Night' : 'Day';
   document.getElementById('daynight-icon').textContent = isNight ? '\u{1F319}' : '☀️';
   invUI.render();
-  if (invUI.open) craftUI.render(world, player);
+  if (invUI.open) {
+    // Rebuilding the recipe list is relatively expensive DOM churn, so only
+    // do it a few times a second instead of every animation frame.
+    craftRenderTimer -= dt;
+    if (craftRenderTimer <= 0) { craftRenderTimer = 0.25; craftUI.render(world, player); }
+  } else {
+    craftRenderTimer = 0;
+  }
 }
 
 // --------------------------------------------------------------- Save -----
