@@ -1,0 +1,172 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body, html {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #0a0a12;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  color: #eee;
+  user-select: none;
+}
+
+#game-container { position: relative; width: 100vw; height: 100vh; }
+
+#game-canvas {
+  position: absolute; top: 0; left: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+  background: #111;
+}
+
+.hidden { display: none !important; }
+
+/* ---------------------------------------------------------------- HUD -- */
+#hud {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; align-items: center; gap: 16px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#health-bar {
+  position: relative; width: 220px; height: 22px;
+  background: rgba(20, 10, 10, 0.75);
+  border: 2px solid #3a1414;
+  border-radius: 4px; overflow: hidden;
+}
+#health-fill {
+  height: 100%; width: 100%;
+  background: linear-gradient(180deg, #e04b4b, #a91f1f);
+  transition: width 0.15s linear;
+}
+#health-text {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: bold; text-shadow: 1px 1px 2px #000;
+}
+
+#daynight {
+  background: rgba(10, 10, 20, 0.75);
+  border: 2px solid #2a2a44;
+  border-radius: 4px;
+  padding: 2px 10px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px;
+}
+
+#reset-world-btn {
+  margin-left: auto;
+  pointer-events: all;
+  background: rgba(10, 10, 20, 0.75);
+  border: 2px solid #2a2a44;
+  color: #eee;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+#reset-world-btn:hover { background: rgba(40, 20, 20, 0.85); }
+
+/* -------------------------------------------------------------- Slots -- */
+.slot {
+  width: 48px; height: 48px;
+  background: rgba(20, 20, 30, 0.85);
+  border: 2px solid #3a3a52;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+  pointer-events: all;
+}
+.slot .icon {
+  position: absolute; inset: 4px;
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+  image-rendering: pixelated;
+}
+.slot .count {
+  position: absolute; bottom: 2px; right: 4px;
+  font-size: 11px; font-weight: bold;
+  text-shadow: 1px 1px 1px #000;
+}
+.slot.selected { border-color: #ffd23f; box-shadow: 0 0 6px #ffd23f88; }
+.slot:hover { border-color: #7fa8c9; }
+
+/* ------------------------------------------------------------- Hotbar -- */
+#hotbar {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px;
+  z-index: 5;
+}
+
+/* --------------------------------------------------------- Inventory -- */
+#inventory-panel {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  display: flex; gap: 18px;
+  background: rgba(12, 12, 20, 0.92);
+  border: 2px solid #3a3a52;
+  border-radius: 8px;
+  padding: 18px;
+  z-index: 10;
+}
+.panel-section h3 { margin-bottom: 10px; font-size: 15px; color: #ffd23f; }
+.slot-grid {
+  display: grid; grid-template-columns: repeat(6, 48px); gap: 6px;
+  width: 324px;
+}
+#crafting-panel { width: 300px; display: flex; flex-direction: column; }
+#craft-station-status { font-size: 12px; color: #9db3d6; margin-bottom: 8px; }
+#craft-list { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; max-height: 360px; padding-right: 4px; }
+
+.recipe {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(40, 40, 60, 0.5);
+  border: 1px solid #3a3a52;
+  border-radius: 4px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.recipe:hover { background: rgba(70, 70, 100, 0.6); }
+.recipe.disabled { opacity: 0.4; cursor: not-allowed; }
+.recipe-icon {
+  width: 32px; height: 32px; flex: 0 0 auto;
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+  image-rendering: pixelated;
+}
+.recipe-title { font-size: 13px; font-weight: bold; }
+.recipe-needs { font-size: 11px; color: #b8c4dd; }
+
+/* ------------------------------------------------------------ Cursors -- */
+#held-item {
+  position: fixed; width: 40px; height: 40px;
+  transform: translate(-50%, -50%);
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+  pointer-events: none; display: none; z-index: 20;
+  image-rendering: pixelated;
+}
+#held-item .count {
+  position: absolute; bottom: -4px; right: -4px;
+  font-size: 11px; font-weight: bold; text-shadow: 1px 1px 1px #000;
+}
+
+#tooltip {
+  position: fixed; display: none;
+  background: #101018; border: 1px solid #3a3a52; border-radius: 4px;
+  padding: 4px 8px; font-size: 12px; z-index: 25; pointer-events: none;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------- Modals -- */
+#death-screen, #help-overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(5, 5, 10, 0.82);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; z-index: 30; text-align: center; padding: 20px;
+}
+#death-screen h2 { color: #e04b4b; font-size: 32px; }
+#help-overlay h1 { color: #ffd23f; font-size: 28px; }
+#help-overlay p { max-width: 560px; font-size: 14px; line-height: 1.6; color: #d8dff0; }
+
+#respawn-btn, #dismiss-help {
+  background: #ffd23f; color: #221a05; border: none; border-radius: 5px;
+  padding: 10px 22px; font-size: 15px; font-weight: bold; cursor: pointer;
+}
+#respawn-btn:hover, #dismiss-help:hover { background: #ffdd66; }

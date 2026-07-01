@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terra Clone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-container">
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud">
+    <div id="health-bar">
+      <div id="health-fill"></div>
+      <span id="health-text">100 / 100</span>
+    </div>
+    <div id="daynight">
+      <span id="daynight-icon">☀️</span>
+      <span id="daynight-label">Day</span>
+    </div>
+    <button id="reset-world-btn" title="Delete this world and start over">New World</button>
+  </div>
+
+  <div id="hotbar"></div>
+
+  <div id="inventory-panel" class="hidden">
+    <div class="panel-section">
+      <h3>Inventory</h3>
+      <div id="backpack-grid" class="slot-grid"></div>
+    </div>
+    <div class="panel-section" id="crafting-panel">
+      <h3>Crafting</h3>
+      <div id="craft-station-status"></div>
+      <div id="craft-list"></div>
+    </div>
+  </div>
+
+  <div id="held-item"><div class="count"></div></div>
+  <div id="tooltip"></div>
+
+  <div id="death-screen" class="hidden">
+    <h2>You died</h2>
+    <button id="respawn-btn">Respawn</button>
+  </div>
+
+  <div id="help-overlay">
+    <h1>Terra Clone</h1>
+    <p><b>Move:</b> A/D or ←/→ &nbsp; <b>Jump:</b> W / Space</p>
+    <p><b>Mine / Attack:</b> Left click &nbsp; <b>Place block:</b> Right click</p>
+    <p><b>Hotbar select:</b> 1-9 or scroll &nbsp; <b>Inventory &amp; Crafting:</b> E</p>
+    <p>Survive the night — zombies, skeletons and flying eyes spawn in the dark. Mine ore, smelt bars at a furnace, and craft better tools and weapons at a crafting table.</p>
+    <button id="dismiss-help">Got it</button>
+  </div>
+</div>
+<script src="js/util.js"></script>
+<script src="js/palette.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/items.js"></script>
+<script src="js/recipes.js"></script>
+<script src="js/world.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/crafting.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
